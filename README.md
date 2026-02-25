@@ -60,6 +60,10 @@ Options:
 - **Frontend:** Vanilla HTML/CSS/JS, Chart.js
 - **No build step** — Just Python and a browser
 
+## Inspiration
+
+Dashboard design inspired by [agentsview](https://github.com/wesm/agentsview) by Wes McKinney — compact stats strip, section layout, and green heatmap aesthetic.
+
 ## License
 
 MIT
