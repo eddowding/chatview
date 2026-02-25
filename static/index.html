@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatView</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg class="logo" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 2C7.373 2 2 6.925 2 13c0 3.38 1.546 6.41 3.974 8.51-.1 1.74-.6 3.28-1.474 4.49a.75.75 0 0 0 .637 1.148c2.382-.09 4.509-.94 6.14-2.18.88.18 1.795.282 2.723.282C20.627 25.25 26 20.325 26 14.25S20.627 2 14 2z" fill="currentColor" opacity="0.85"/>
+        <circle cx="9" cy="13" r="1.5" fill="var(--bg-primary, #fff)"/>
+        <circle cx="14" cy="13" r="1.5" fill="var(--bg-primary, #fff)"/>
+        <circle cx="19" cy="13" r="1.5" fill="var(--bg-primary, #fff)"/>
+      </svg>
+      <span>ChatView</span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="dashboard">Overview</button>
+      <button class="nav-tab" data-view="chat-browser">Chats</button>
+      <button class="nav-tab" data-view="network">Network</button>
+    </div>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <input type="text" id="global-search" placeholder="Search messages..." />
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD VIEW -->
+  <main id="view-dashboard" class="view active">
+    <div class="dashboard">
+
+      <!-- Stats strip (replaces cards grid) -->
+      <div class="stats-strip" id="summary-stats">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Timeline + Message Types -->
+      <div class="charts-row">
+        <div class="chart-container">
+          <div class="section-header">
+            <h3>Message Volume</h3>
+          </div>
+          <canvas id="chart-timeline"></canvas>
+        </div>
+        <div class="chart-container">
+          <div class="section-header">
+            <h3>Message Types</h3>
+          </div>
+          <canvas id="chart-types"></canvas>
+        </div>
+      </div>
+
+      <!-- Activity Heatmap -->
+      <div class="dash-section">
+        <div class="section-header">
+          <h3>Activity</h3>
+        </div>
+        <div id="heatmap-container"></div>
+      </div>
+
+      <!-- Hour Grid + Top Conversations -->
+      <div class="dash-two-col">
+        <div class="dash-col">
+          <div class="section-header">
+            <h3>Activity by Day &amp; Hour</h3>
+          </div>
+          <div id="hour-grid-container"></div>
+        </div>
+        <div class="dash-col">
+          <div class="section-header">
+            <h3>Top Conversations</h3>
+          </div>
+          <div id="top-chats-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CHAT BROWSER VIEW -->
+  <main id="view-chat-browser" class="view">
+    <div class="chat-layout">
+      <aside class="chat-sidebar">
+        <div class="sidebar-header">
+          <input type="text" id="chat-search" placeholder="Filter chats..." />
+        </div>
+        <div class="chat-list" id="chat-list">
+          <!-- Filled by JS -->
+        </div>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-header" id="chat-header">
+          <h2>Select a conversation</h2>
+        </div>
+        <div class="messages-container" id="messages-container">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- NETWORK VIEW -->
+  <main id="view-network" class="view">
+    <div class="network-layout">
+      <div class="chart-container">
+        <h3>Dormant Strong Ties</h3>
+        <p class="subtitle">Contacts you used to message frequently but haven't in 6+ months</p>
+        <div id="dormant-list"></div>
+      </div>
+      <div class="chart-container">
+        <h3>Communication Balance</h3>
+        <p class="subtitle">Sent vs received ratio per contact</p>
+        <canvas id="chart-balance"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-overlay-content">
+      <div class="search-overlay-header">
+        <input type="text" id="search-input" placeholder="Search all messages..." autofocus />
+        <button id="search-close" class="icon-btn">&times;</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
